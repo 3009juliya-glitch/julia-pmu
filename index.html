@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JULIA PMU Israel — перманентный макияж</title>
+<meta name="description" content="JULIA PMU Israel — перманентный макияж бровей, губ и век. Холон, Тель-Авив, Ришон-ле-Цион, Бат-Ям. Запись в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&family=Heebo:wght@300;400;500&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ef;
+    --sand:#f1e6da;
+    --nude:#e6d2c2;
+    --rose:#d9b8a5;
+    --gold:#b8935a;
+    --gold-light:#d9bd8c;
+    --ink:#3b2f2a;
+    --muted:#7c6a60;
+    --wa:#25d366;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Montserrat', system-ui, sans-serif;
+  }
+  html[lang="he"]{ --serif:'Frank Ruhl Libre', Georgia, serif; --sans:'Heebo', system-ui, sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,147,90,.18)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.22em;font-weight:500}
+  .logo span{color:var(--gold)}
+  .langs{display:flex;gap:4px}
+  .langs button{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.1em;border:1px solid transparent;background:none;color:var(--muted);padding:6px 10px;border-radius:20px;cursor:pointer}
+  .langs button.active{border-color:var(--gold);color:var(--ink)}
+
+  /* hero */
+  .hero{padding:64px 0 80px;background:radial-gradient(ellipse at 80% 10%, var(--sand) 0%, transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  html[lang="he"] .eyebrow{letter-spacing:.1em}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1.02;margin:14px 0 18px;letter-spacing:.02em}
+  h1 em{font-style:italic;color:var(--gold);font-weight:400}
+  .lead{font-size:17px;color:var(--muted);max-width:460px}
+  .cities{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 32px}
+  .cities span{font-size:13px;padding:6px 14px;border:1px solid var(--nude);border-radius:30px;background:rgba(255,255,255,.5)}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn-wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;font-weight:500;font-size:15px;padding:16px 28px;border-radius:40px;box-shadow:0 10px 24px -10px rgba(37,211,102,.7);transition:transform .2s, box-shadow .2s}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(37,211,102,.8)}
+  .btn-wa svg{width:22px;height:22px;flex:none}
+  .btn-ig{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:15px 22px;border-radius:40px;border:1px solid var(--gold);color:var(--ink);transition:background .2s}
+  .btn-ig:hover{background:var(--sand)}
+  .btn-ig svg{width:18px;height:18px}
+
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px 16px 16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(59,47,42,.45)}
+  .portrait::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.6);border-radius:210px 210px 10px 10px;pointer-events:none}
+
+  /* photo slot with placeholder */
+  .ph{position:relative;background:linear-gradient(150deg,var(--sand),var(--nude) 55%,var(--rose));display:flex;align-items:center;justify-content:center}
+  .ph .ph-label{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.9);font-size:22px;letter-spacing:.06em;text-align:center;padding:12px}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* sections */
+  section{padding:88px 0}
+  .sec-head{text-align:center;margin-bottom:48px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,48px);line-height:1.1;margin-top:10px}
+  .divider{width:60px;height:1px;background:var(--gold);margin:18px auto 0}
+
+  /* services */
+  #services{background:#fff}
+  .price-list{max-width:760px;margin:0 auto}
+  .group{margin-bottom:34px}
+  .group h3{font-family:var(--serif);font-weight:500;font-size:26px;color:var(--gold);margin-bottom:8px}
+  .row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--nude)}
+  .row .name{font-size:16px}
+  .row .name small{display:block;font-size:13px;color:var(--muted)}
+  .row .dots{flex:1}
+  .row .price{font-family:'Cormorant Garamond',serif;direction:ltr;unicode-bidi:isolate;font-size:24px;font-weight:600;white-space:nowrap}
+  .note{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gallery .ph{aspect-ratio:1/1;border-radius:14px;overflow:hidden}
+  .gallery .ph-label{font-size:18px}
+  .center{text-align:center;margin-top:34px}
+
+  /* why */
+  #why{background:var(--sand)}
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .why div{background:var(--cream);padding:28px 22px;border-radius:16px;text-align:center}
+  .why .ic{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold);line-height:1}
+  .why h4{font-family:var(--serif);font-weight:500;font-size:21px;margin:12px 0 6px}
+  .why p{font-size:14px;color:var(--muted)}
+
+  /* contact */
+  #contact{text-align:center}
+  #contact .lead{margin:0 auto 30px}
+  #contact .ctas{justify-content:center}
+  .phone{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:26px;direction:ltr;unicode-bidi:embed}
+
+  footer{padding:30px 0 100px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid rgba(184,147,90,.2)}
+
+  /* floating WA */
+  .fab{position:fixed;bottom:22px;right:22px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px -6px rgba(37,211,102,.7);animation:pulse 2.6s infinite}
+  html[dir="rtl"] .fab{right:auto;left:22px}
+  .fab svg{width:32px;height:32px}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  @media (max-width:860px){
+    .hero{padding:36px 0 60px}
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .portrait{width:100%;max-width:300px;margin:0 auto;order:-1}
+    .hero-text{text-align:center}
+    .lead{margin:0 auto}
+    .cities,.hero .ctas{justify-content:center}
+    .why{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    section{padding:64px 0}
+  }
+  @media (max-width:420px){
+    .why{grid-template-columns:1fr}
+    .btn-wa,.btn-ig{width:100%;justify-content:center}
+    .row .price{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">JULIA <span>PMU</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="ru">RU</button>
+      <button data-lang="he">HE</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="eyebrow" data-i18n="eyebrow"></div>
+        <h1>Julia <em>PMU</em><br>Israel</h1>
+        <p class="lead" data-i18n="lead"></p>
+        <div class="cities">
+          <span data-i18n="c1"></span><span data-i18n="c2"></span><span data-i18n="c3"></span><span data-i18n="c4"></span>
+        </div>
+        <div class="ctas">
+          <a class="btn-wa js-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.5 6.2 1.5 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4C5.8 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.6 16 26.6zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+            <span data-i18n="book"></span>
+          </a>
+          <a class="btn-ig" href="https://instagram.com/julia_pmu_israel" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <bdi dir="ltr">@julia_pmu_israel</bdi>
+          </a>
+        </div>
+      </div>
+      <div class="portrait ph">
+        <span class="ph-label">Julia</span>
+        <img src="images/julia.jpg" alt="Julia — PMU" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="svcEyebrow"></div>
+        <h2 data-i18n="svcTitle"></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="price-list">
+        <div class="group">
+          <h3 data-i18n="gBrows"></h3>
+          <div class="row"><div class="name" data-i18n="brows"></div><div class="dots"></div><div class="price">600 ₪</div></div>
+          <div class="row"><div class="name" data-i18n="browsCorr"></div><div class="dots"></div><div class="price">600 ₪</div></div>
+        </div>
+        <div class="group">
+          <h3 data-i18n="gLips"></h3>
+          <div class="row"><div class="name" data-i18n="lips"></div><div class="dots"></div><div class="price">1200 ₪</div></div>
+        </div>
+        <div class="group">
+          <h3 data-i18n="gEyes"></h3>
+          <div class="row"><div class="name" data-i18n="lash"></div><div class="dots"></div><div class="price">1000 ₪</div></div>
+          <div class="row"><div class="name" data-i18n="liner"></div><div class="dots"></div><div class="price">1200 ₪</div></div>
+          <div class="row"><div class="name" data-i18n="liner2"></div><div class="dots"></div><div class="price">1500 ₪</div></div>
+        </div>
+        <div class="group">
+          <h3 data-i18n="gCorr"></h3>
+          <div class="row"><div class="name" data-i18n="refresh"></div><div class="dots"></div><div class="price">600 ₪</div></div>
+          <div class="row"><div class="name" data-i18n="removal"></div><div class="dots"></div><div class="price" data-i18n="onRequest"></div></div>
+        </div>
+        <p class="note" data-i18n="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="worksEyebrow"></div>
+        <h2 data-i18n="worksTitle"></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery">
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work1.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work3.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work4.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work5.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><span class="ph-label">PMU</span><img src="images/work6.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      </div>
+      <div class="center">
+        <a class="btn-ig" href="https://instagram.com/julia_pmu_israel" target="_blank" rel="noopener"><span data-i18n="moreIg"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="whyTitle"></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="why">
+        <div><div class="ic">✦</div><h4 data-i18n="w1t"></h4><p data-i18n="w1"></p></div>
+        <div><div class="ic">❀</div><h4 data-i18n="w2t"></h4><p data-i18n="w2"></p></div>
+        <div><div class="ic">◇</div><h4 data-i18n="w3t"></h4><p data-i18n="w3"></p></div>
+        <div><div class="ic">♡</div><h4 data-i18n="w4t"></h4><p data-i18n="w4"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="contactEyebrow"></div>
+        <h2 data-i18n="contactTitle"></h2>
+        <div class="divider"></div>
+      </div>
+      <p class="lead" data-i18n="contactLead"></p>
+      <a class="phone" href="tel:+972527901666">+972 52-790-1666</a>
+      <div class="ctas">
+        <a class="btn-wa js-wa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.5 6.2 1.5 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4C5.8 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.6 16 26.6zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+          <span data-i18n="book"></span>
+        </a>
+        <a class="btn-ig" href="https://instagram.com/julia_pmu_israel" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> JULIA PMU Israel · <span data-i18n="footer"></span></div>
+</footer>
+
+<a class="fab js-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.5 6.2 1.5 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4C5.8 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.6 16 26.6zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+const PHONE = '972527901666';
+
+const T = {
+  ru: {
+    title: 'JULIA PMU Israel — перманентный макияж',
+    eyebrow: 'Перманентный макияж',
+    lead: 'Естественные брови, нежные губы и выразительный взгляд. Красота, которая не смывается — каждый день без косметики.',
+    c1: 'Холон', c2: 'Тель-Авив', c3: 'Ришон-ле-Цион', c4: 'Бат-Ям',
+    book: 'Записаться в WhatsApp',
+    svcEyebrow: 'Услуги и цены', svcTitle: 'Прайс',
+    gBrows: 'Брови',
+    brows: 'Перманентный макияж бровей<small>пудровое напыление · каждая процедура</small>',
+    browsCorr: 'Коррекция бровей',
+    gLips: 'Губы',
+    lips: 'Перманентный макияж губ<small>2 процедуры (включая коррекцию)</small>',
+    gEyes: 'Веки',
+    lash: 'Межресничный перманент',
+    liner: 'Стрелка',
+    liner2: 'Стрелка верх + низ',
+    gCorr: 'Обновление и удаление',
+    refresh: 'Обновление перманента',
+    removal: 'Удаление перманента',
+    onRequest: 'по запросу',
+    note: 'Точную стоимость и свободные даты уточняйте в WhatsApp',
+    worksEyebrow: 'Портфолио', worksTitle: 'Мои работы', moreIg: 'Больше работ в Instagram',
+    whyTitle: 'Почему выбирают меня',
+    w1t: 'Естественность', w1: 'Подбираю форму и оттенок под ваши черты лица',
+    w2t: 'Стерильность', w2: 'Одноразовые иглы и сертифицированные пигменты',
+    w3t: 'Комфорт', w3: 'Бережная работа и спокойная атмосфера',
+    w4t: 'Забота', w4: 'Подробные рекомендации по уходу и поддержка после процедуры',
+    contactEyebrow: 'Запись', contactTitle: 'Запишитесь на процедуру',
+    contactLead: 'Напишите мне в WhatsApp — отвечу на вопросы и подберу удобное время. Холон · Тель-Авив · Ришон-ле-Цион · Бат-Ям',
+    footer: 'Перманентный макияж',
+    wa: 'Здравствуйте, Юлия! Хочу записаться на процедуру перманентного макияжа.'
+  },
+  he: {
+    title: 'JULIA PMU Israel — איפור קבוע',
+    eyebrow: 'איפור קבוע',
+    lead: 'גבות טבעיות, שפתיים עדינות ומבט מודגש. יופי שלא נמחק — כל יום, בלי איפור.',
+    c1: 'חולון', c2: 'תל אביב', c3: 'ראשון לציון', c4: 'בת ים',
+    book: 'לקביעת תור בוואטסאפ',
+    svcEyebrow: 'שירותים ומחירים', svcTitle: 'מחירון',
+    gBrows: 'גבות',
+    brows: 'איפור קבוע לגבות<small>הצללת פודרה · לכל טיפול</small>',
+    browsCorr: 'תיקון גבות',
+    gLips: 'שפתיים',
+    lips: 'איפור קבוע לשפתיים<small>2 טיפולים (כולל תיקון)</small>',
+    gEyes: 'עיניים',
+    lash: 'מילוי בין הריסים',
+    liner: 'אייליינר',
+    liner2: 'אייליינר עליון + תחתון',
+    gCorr: 'חידוש והסרה',
+    refresh: 'חידוש איפור קבוע',
+    removal: 'הסרת איפור קבוע',
+    onRequest: 'לפי בקשה',
+    note: 'למחיר מדויק ותאריכים פנויים — כתבו לי בוואטסאפ',
+    worksEyebrow: 'תיק עבודות', worksTitle: 'העבודות שלי', moreIg: 'עוד עבודות באינסטגרם',
+    whyTitle: 'למה לבחור בי',
+    w1t: 'טבעיות', w1: 'התאמת צורה וגוון לתווי הפנים שלך',
+    w2t: 'סטריליות', w2: 'מחטים חד-פעמיות ופיגמנטים מאושרים',
+    w3t: 'נוחות', w3: 'עבודה עדינה ואווירה רגועה',
+    w4t: 'ליווי', w4: 'הנחיות טיפול מפורטות ותמיכה אחרי הטיפול',
+    contactEyebrow: 'קביעת תור', contactTitle: 'קבעי תור לטיפול',
+    contactLead: 'כתבי לי בוואטסאפ — אענה על כל שאלה ואמצא זמן נוח. חולון · תל אביב · ראשון לציון · בת ים',
+    footer: 'איפור קבוע',
+    wa: 'שלום יוליה! אשמח לקבוע תור לאיפור קבוע.'
+  },
+  en: {
+    title: 'JULIA PMU Israel — Permanent Makeup',
+    eyebrow: 'Permanent makeup',
+    lead: 'Natural brows, soft lips and an expressive look. Beauty that doesn’t wash off — every day, without makeup.',
+    c1: 'Holon', c2: 'Tel Aviv', c3: 'Rishon LeZion', c4: 'Bat Yam',
+    book: 'Book via WhatsApp',
+    svcEyebrow: 'Services & prices', svcTitle: 'Price list',
+    gBrows: 'Brows',
+    brows: 'Permanent brows<small>powder brows · per session</small>',
+    browsCorr: 'Brow touch-up',
+    gLips: 'Lips',
+    lips: 'Permanent lips<small>2 sessions (touch-up included)</small>',
+    gEyes: 'Eyes',
+    lash: 'Lash line enhancement',
+    liner: 'Eyeliner',
+    liner2: 'Eyeliner upper + lower',
+    gCorr: 'Refresh & removal',
+    refresh: 'PMU refresh',
+    removal: 'PMU removal',
+    onRequest: 'on request',
+    note: 'Ask about exact prices and available dates on WhatsApp',
+    worksEyebrow: 'Portfolio', worksTitle: 'My work', moreIg: 'More work on Instagram',
+    whyTitle: 'Why clients choose me',
+    w1t: 'Natural look', w1: 'Shape and shade tailored to your features',
+    w2t: 'Sterile', w2: 'Single-use needles and certified pigments',
+    w3t: 'Comfort', w3: 'Gentle technique and a calm atmosphere',
+    w4t: 'Care', w4: 'Detailed aftercare guidance and support',
+    contactEyebrow: 'Booking', contactTitle: 'Book your appointment',
+    contactLead: 'Message me on WhatsApp — I’ll answer your questions and find a convenient time. Holon · Tel Aviv · Rishon LeZion · Bat Yam',
+    footer: 'Permanent makeup',
+    wa: 'Hi Julia! I’d like to book a permanent makeup appointment.'
+  }
+};
+
+function setLang(lang){
+  if(!T[lang]) lang = 'ru';
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if(v !== undefined) el.innerHTML = v;
+  });
+  const href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t.wa);
+  document.querySelectorAll('.js-wa').forEach(a => a.href = href);
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+}
+
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let initial = 'ru';
+try{
+  const saved = localStorage.getItem('lang');
+  const nav = (navigator.language || '').slice(0,2);
+  initial = saved || (nav === 'he' || nav === 'iw' ? 'he' : nav === 'en' ? 'en' : 'ru');
+}catch(e){}
+setLang(initial);
+</script>
+</body>
+</html>
