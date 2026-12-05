@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JULIA PMU Israel — перманентный макияж</title>
-<meta name="description" content="JULIA PMU Israel — перманентный макияж бровей, губ и век. Холон, Тель-Авив, Ришон-ле-Цион, Бат-Ям. Запись в WhatsApp.">
+<meta name="description" content="JULIA PMU Israel — перманентный макияж бровей, губ и век. Студия в Холоне, Шенкар 59. Запись в WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&family=Heebo:wght@300;400;500&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
@@ -50,7 +50,9 @@
   h1 em{font-style:italic;font-weight:400;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{font-size:17px;color:var(--muted);max-width:460px}
   .cities{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 34px}
-  .cities span{font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--gold-light);background:rgba(212,175,106,.04)}
+  .addr{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 18px;border:1px solid var(--line);border-radius:30px;color:var(--gold-light);background:rgba(212,175,106,.04);transition:background .2s}
+  .addr:hover{background:rgba(212,175,106,.1)}
+  .addr svg{width:16px;height:16px;flex:none;color:var(--gold)}
   .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn-wa{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:500;font-size:15px;letter-spacing:.03em;padding:16px 30px;border-radius:40px;box-shadow:0 12px 30px -12px rgba(37,211,102,.6);transition:transform .2s, box-shadow .2s, background .2s}
   .btn-wa:hover{transform:translateY(-2px);background:#1ebe5a;box-shadow:0 16px 34px -12px rgba(37,211,102,.8)}
@@ -153,7 +155,7 @@
         <h1>Julia <em>PMU</em><br>Israel</h1>
         <p class="lead" data-i18n="lead"></p>
         <div class="cities">
-          <span data-i18n="c1"></span><span data-i18n="c2"></span><span data-i18n="c3"></span><span data-i18n="c4"></span>
+          <a class="addr" href="https://www.google.com/maps/search/?api=1&query=Shenkar+59+Holon+Israel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="addr"></span></a>
         </div>
         <div class="ctas">
           <a class="btn-wa js-wa" target="_blank" rel="noopener">
@@ -281,7 +283,7 @@ const T = {
     title: 'JULIA PMU Israel — перманентный макияж',
     eyebrow: 'Перманентный макияж',
     lead: 'Идеальные брови, нежные губы и выразительный взгляд. Красота, которая не смывается — каждый день без косметики.',
-    c1: 'Холон', c2: 'Тель-Авив', c3: 'Ришон-ле-Цион', c4: 'Бат-Ям',
+    addr: 'Студия в Холоне, Шенкар 59',
     book: 'Записаться в WhatsApp',
     svcEyebrow: 'Услуги и цены', svcTitle: 'Прайс',
     gBrows: 'Брови',
@@ -305,7 +307,7 @@ const T = {
     w3t: 'Комфорт', w3: 'Бережная работа и спокойная атмосфера',
     w4t: 'Забота', w4: 'Подробные рекомендации по уходу и поддержка после процедуры',
     contactEyebrow: 'Запись', contactTitle: 'Запишитесь на процедуру',
-    contactLead: 'Напишите мне в WhatsApp — отвечу на вопросы и подберу удобное время. Холон · Тель-Авив · Ришон-ле-Цион · Бат-Ям',
+    contactLead: 'Напишите мне в WhatsApp — отвечу на вопросы и подберу удобное время. Студия в Холоне, Шенкар 59',
     footer: 'Перманентный макияж',
     wa: 'Здравствуйте, Юлия! Хочу записаться на процедуру перманентного макияжа.'
   },
@@ -313,7 +315,7 @@ const T = {
     title: 'JULIA PMU Israel — איפור קבוע',
     eyebrow: 'איפור קבוע',
     lead: 'גבות מושלמות, שפתיים עדינות ומבט מודגש. יופי שלא נמחק — כל יום, בלי איפור.',
-    c1: 'חולון', c2: 'תל אביב', c3: 'ראשון לציון', c4: 'בת ים',
+    addr: 'סטודיו בחולון, שנקר 59',
     book: 'לקביעת תור בוואטסאפ',
     svcEyebrow: 'שירותים ומחירים', svcTitle: 'מחירון',
     gBrows: 'גבות',
@@ -337,7 +339,7 @@ const T = {
     w3t: 'נוחות', w3: 'עבודה עדינה ואווירה רגועה',
     w4t: 'ליווי', w4: 'הנחיות טיפול מפורטות ותמיכה אחרי הטיפול',
     contactEyebrow: 'קביעת תור', contactTitle: 'קבעי תור לטיפול',
-    contactLead: 'כתבי לי בוואטסאפ — אענה על כל שאלה ואמצא זמן נוח. חולון · תל אביב · ראשון לציון · בת ים',
+    contactLead: 'כתבי לי בוואטסאפ — אענה על כל שאלה ואמצא זמן נוח. סטודיו בחולון, שנקר 59',
     footer: 'איפור קבוע',
     wa: 'שלום יוליה! אשמח לקבוע תור לאיפור קבוע.'
   },
@@ -345,7 +347,7 @@ const T = {
     title: 'JULIA PMU Israel — Permanent Makeup',
     eyebrow: 'Permanent makeup',
     lead: 'Perfect brows, soft lips and an expressive look. Beauty that doesn’t wash off — every day, without makeup.',
-    c1: 'Holon', c2: 'Tel Aviv', c3: 'Rishon LeZion', c4: 'Bat Yam',
+    addr: 'Studio in Holon, 59 Shenkar St',
     book: 'Book via WhatsApp',
     svcEyebrow: 'Services & prices', svcTitle: 'Price list',
     gBrows: 'Brows',
@@ -369,7 +371,7 @@ const T = {
     w3t: 'Comfort', w3: 'Gentle technique and a calm atmosphere',
     w4t: 'Care', w4: 'Detailed aftercare guidance and support',
     contactEyebrow: 'Booking', contactTitle: 'Book your appointment',
-    contactLead: 'Message me on WhatsApp — I’ll answer your questions and find a convenient time. Holon · Tel Aviv · Rishon LeZion · Bat Yam',
+    contactLead: 'Message me on WhatsApp — I’ll answer your questions and find a convenient time. Studio in Holon, 59 Shenkar St',
     footer: 'Permanent makeup',
     wa: 'Hi Julia! I’d like to book a permanent makeup appointment.'
   }
