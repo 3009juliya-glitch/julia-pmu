@@ -52,9 +52,9 @@
   .cities{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 34px}
   .cities span{font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:30px;color:var(--gold-light);background:rgba(212,175,106,.04)}
   .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn-wa{display:inline-flex;align-items:center;gap:10px;background:var(--gold-grad);background-size:160% 160%;color:#14110b;font-weight:500;font-size:15px;letter-spacing:.03em;padding:16px 30px;border-radius:40px;box-shadow:0 12px 30px -12px rgba(212,175,106,.6);transition:transform .2s, box-shadow .2s, background-position .5s}
-  .btn-wa:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 16px 34px -12px rgba(212,175,106,.8)}
-  .btn-wa svg{width:22px;height:22px;flex:none;fill:#14110b}
+  .btn-wa{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:500;font-size:15px;letter-spacing:.03em;padding:16px 30px;border-radius:40px;box-shadow:0 12px 30px -12px rgba(37,211,102,.6);transition:transform .2s, box-shadow .2s, background .2s}
+  .btn-wa:hover{transform:translateY(-2px);background:#1ebe5a;box-shadow:0 16px 34px -12px rgba(37,211,102,.8)}
+  .btn-wa svg{width:22px;height:22px;flex:none;fill:#fff}
   .btn-ig{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:15px 22px;border-radius:40px;border:1px solid var(--gold);color:var(--gold-light);transition:background .2s}
   .btn-ig:hover{background:rgba(212,175,106,.1)}
   .btn-ig svg{width:18px;height:18px}
@@ -109,10 +109,10 @@
   footer{padding:30px 0 100px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 
   /* floating WA */
-  .fab{position:fixed;bottom:22px;right:22px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px -6px rgba(212,175,106,.6);animation:pulse 2.6s infinite}
+  .fab{position:fixed;bottom:22px;right:22px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px -6px rgba(37,211,102,.6);animation:pulse 2.6s infinite}
   html[dir="rtl"] .fab{right:auto;left:22px}
-  .fab svg{width:32px;height:32px;fill:#14110b}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,175,106,.5)}70%{box-shadow:0 0 0 16px rgba(212,175,106,0)}100%{box-shadow:0 0 0 0 rgba(212,175,106,0)}}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
   @media (max-width:860px){
     .hero{padding:36px 0 64px}
