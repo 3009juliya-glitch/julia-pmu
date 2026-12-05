@@ -93,6 +93,19 @@
   .gallery a{display:block;margin-bottom:14px;break-inside:avoid;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
   .gallery img{display:block;width:100%;height:auto;transition:transform .5s}
   .gallery a:hover img{transform:scale(1.03)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none}
+  .lb button{position:absolute;background:rgba(20,18,14,.7);border:1px solid var(--line);color:var(--gold-light);width:52px;height:52px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .lb button:hover{background:rgba(212,175,106,.18)}
+  .lb button svg{width:24px;height:24px}
+  .lb .lb-close{top:18px;right:18px}
+  .lb .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+  .lb .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+  .lb .lb-count{position:absolute;pointer-events:none;bottom:20px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.15em;direction:ltr}
+  @media (max-width:600px){.lb .lb-prev,.lb .lb-next{top:auto;bottom:12px;transform:none}.lb .lb-count{bottom:28px}.lb img{max-height:78vh}}
   .center{text-align:center;margin-top:36px}
 
   /* why */
@@ -218,13 +231,13 @@
         <div class="divider"></div>
       </div>
       <div class="gallery">
-        <a href="images/work1.jpg" target="_blank"><img src="images/work1.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work2.jpg" target="_blank"><img src="images/work2.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work3.jpg" target="_blank"><img src="images/work3.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work4.jpg" target="_blank"><img src="images/work4.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work5.jpg" target="_blank"><img src="images/work5.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work6.jpg" target="_blank"><img src="images/work6.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
-        <a href="images/work7.jpg" target="_blank"><img src="images/work7.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work1.jpg"><img src="images/work1.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work2.jpg"><img src="images/work2.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work3.jpg"><img src="images/work3.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work4.jpg"><img src="images/work4.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work5.jpg"><img src="images/work5.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work6.jpg"><img src="images/work6.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work7.jpg"><img src="images/work7.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
       </div>
       <div class="center">
         <a class="btn-ig" href="https://instagram.com/julia_pmu_israel" target="_blank" rel="noopener"><span data-i18n="moreIg"></span></a>
@@ -406,6 +419,42 @@ try{
   initial = saved || (nav === 'he' || nav === 'iw' ? 'he' : nav === 'en' ? 'en' : 'ru');
 }catch(e){}
 setLang(initial);
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
+  <img id="lb-img" alt="JULIA PMU Israel">
+  <button class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.gallery a')];
+  const lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cnt = document.getElementById('lb-count');
+  let i = 0;
+  const show = n => { i = (n + links.length) % links.length; img.src = links[i].getAttribute('href'); cnt.textContent = (i+1) + ' / ' + links.length; };
+  const open = n => { show(n); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; };
+  const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; };
+  links.forEach((a, n) => a.addEventListener('click', e => { e.preventDefault(); open(n); }));
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = e => { e.stopPropagation(); show(i - 1); };
+  lb.querySelector('.lb-next').onclick = e => { e.stopPropagation(); show(i + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+})();
 </script>
 </body>
 </html>
