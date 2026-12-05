@@ -89,9 +89,10 @@
   .note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 
   /* gallery */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .gallery .ph{aspect-ratio:1/1;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-  .gallery .ph-label{font-size:18px}
+  .gallery{columns:3;column-gap:14px}
+  .gallery a{display:block;margin-bottom:14px;break-inside:avoid;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .gallery img{display:block;width:100%;height:auto;transition:transform .5s}
+  .gallery a:hover img{transform:scale(1.03)}
   .center{text-align:center;margin-top:36px}
 
   /* why */
@@ -124,7 +125,8 @@
     .lead{margin:0 auto}
     .cities,.hero .ctas{justify-content:center}
     .why{grid-template-columns:1fr 1fr}
-    .gallery{grid-template-columns:1fr 1fr}
+    .gallery{columns:2;column-gap:10px}
+    .gallery a{margin-bottom:10px}
     section{padding:64px 0}
   }
   @media (max-width:420px){
@@ -216,12 +218,13 @@
         <div class="divider"></div>
       </div>
       <div class="gallery">
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work1.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work2.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work3.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work4.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work5.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph-label">PMU</span><img src="images/work6.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <a href="images/work1.jpg" target="_blank"><img src="images/work1.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work2.jpg" target="_blank"><img src="images/work2.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work3.jpg" target="_blank"><img src="images/work3.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work4.jpg" target="_blank"><img src="images/work4.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work5.jpg" target="_blank"><img src="images/work5.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work6.jpg" target="_blank"><img src="images/work6.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
+        <a href="images/work7.jpg" target="_blank"><img src="images/work7.jpg" alt="JULIA PMU Israel" loading="lazy"></a>
       </div>
       <div class="center">
         <a class="btn-ig" href="https://instagram.com/julia_pmu_israel" target="_blank" rel="noopener"><span data-i18n="moreIg"></span></a>
