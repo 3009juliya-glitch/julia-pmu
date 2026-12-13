@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тетрадь эскизов бровей — JULIA PMU Israel</title>
+<meta name="description" content="Тетрадь для отработки эскизов бровей от JULIA PMU Israel. Ранняя цена −50%, подарок первым покупательницам комплекта. Заказ в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --bg2:#121110; --card:#17150f;
+    --line:rgba(212,175,106,.22);
+    --gold:#d4af6a; --gold-light:#f3dca4;
+    --gold-grad:linear-gradient(135deg,#9c7a3c 0%,#f3dca4 45%,#c9a35a 70%,#8a6a32 100%);
+    --ink:#f4ede2; --muted:#a79c8c;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--serif);font-size:22px;letter-spacing:.28em;font-weight:500}
+  .logo span,.gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .back{font-size:13px;color:var(--muted);letter-spacing:.05em}
+  .back:hover{color:var(--gold-light)}
+
+  /* early-bird bar */
+  .bar{background:var(--gold-grad);color:#1a140a;text-align:center;font-size:14px;font-weight:500;padding:10px 16px;letter-spacing:.02em}
+  .bar b{font-weight:600}
+  .bar.over{display:none}
+
+  .hero{padding:64px 0 80px;background:radial-gradient(ellipse at 78% 20%, rgba(212,175,106,.14) 0%, transparent 55%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1.05;margin:14px 0 20px}
+  h1 em{font-style:italic;font-weight:400;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:28px}
+
+  .timer{display:flex;gap:10px;margin-bottom:30px}
+  .timer div{min-width:68px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px 6px;background:rgba(212,175,106,.04)}
+  .timer b{display:block;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1;color:var(--gold-light)}
+  .timer small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .timer-label{font-size:13px;color:var(--muted);margin-bottom:10px}
+
+  .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;font-weight:500;font-size:15px;padding:16px 30px;border-radius:40px;box-shadow:0 12px 30px -12px rgba(37,211,102,.6);transition:transform .2s, background .2s}
+  .btn-wa:hover{transform:translateY(-2px);background:#1ebe5a}
+  .btn-wa svg{width:22px;height:22px;flex:none;fill:#fff}
+
+  .cover{aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(212,175,106,.35);position:relative;
+    background:radial-gradient(ellipse at 30% 20%, #2a2418 0%, #15130f 60%, #0d0c0a 100%);display:flex;align-items:center;justify-content:center}
+  .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover .ph{font-family:var(--serif);font-style:italic;color:var(--gold);opacity:.75;font-size:24px;text-align:center;padding:20px}
+
+  section{padding:88px 0}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{text-align:center;margin-bottom:48px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,48px);line-height:1.1;margin-top:10px}
+  .divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto 0}
+
+  /* inside */
+  .inside{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .inside div{background:var(--card);border:1px solid var(--line);padding:28px 20px;border-radius:8px;text-align:center}
+  .inside .ic{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+  .inside h4{font-family:var(--serif);font-weight:500;font-size:21px;margin:12px 0 6px;color:var(--gold-light)}
+  .inside p{font-size:14px;color:var(--muted)}
+
+  /* plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px 26px;display:flex;flex-direction:column}
+  .plan.best{border-color:var(--gold);box-shadow:0 20px 50px -25px rgba(212,175,106,.45)}
+  .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold-grad);color:#1a140a;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:20px;white-space:nowrap}
+  .plan h3{font-family:var(--serif);font-weight:500;font-size:28px;color:var(--gold-light)}
+  .plan .desc{font-size:14px;color:var(--muted);margin:6px 0 20px}
+  .old{font-size:16px;color:var(--muted);text-decoration:line-through}
+  .old.hide{display:none}
+  .price{font-family:var(--serif);font-size:46px;font-weight:600;line-height:1.1;color:var(--ink)}
+  .save{display:inline-block;font-size:12px;font-weight:500;color:#1a140a;background:var(--gold);border-radius:12px;padding:2px 10px;margin-top:6px}
+  .save.hide{display:none}
+  .plan ul{list-style:none;margin:22px 0 26px;flex:1}
+  .plan li{font-size:14px;padding:7px 0 7px 22px;position:relative;border-bottom:1px solid rgba(212,175,106,.1)}
+  .plan li::before{content:"◆";position:absolute;left:0;top:9px;font-size:9px;color:var(--gold)}
+  .plan .btn-wa{width:100%;padding:14px 20px;font-size:14px}
+
+  .gift{max-width:760px;margin:40px auto 0;display:flex;gap:18px;align-items:center;border:1px dashed var(--gold);border-radius:12px;padding:22px 26px;background:rgba(212,175,106,.05)}
+  .gift .ic{font-size:34px;flex:none}
+  .gift p{font-size:15px}
+  .gift b{color:var(--gold-light);font-weight:500}
+
+  /* steps */
+  .steps{max-width:760px;margin:0 auto;counter-reset:s}
+  .steps li{list-style:none;counter-increment:s;display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(212,175,106,.12)}
+  .steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;color:var(--gold-light)}
+  .steps p{font-size:15px;padding-top:6px}
+
+  footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+  @media (max-width:860px){
+    .hero{padding:28px 0 56px}
+    .hero .wrap{grid-template-columns:1fr;gap:28px}
+    .cover{max-width:200px;margin:0 auto;order:-1;width:100%}
+    .hero-text{text-align:center}
+    .lead{margin-left:auto;margin-right:auto}
+    .timer{justify-content:center}
+    .inside{grid-template-columns:1fr 1fr}
+    .plans{grid-template-columns:1fr;max-width:420px;margin:0 auto;gap:30px}
+    section{padding:60px 0}
+  }
+  @media (max-width:420px){
+    .inside{grid-template-columns:1fr}
+    .hero .btn-wa{width:100%}
+    .timer div{min-width:60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">🔥 Ранняя цена <b>−50%</b> до <b id="bar-date"></b> · осталось мест с подарком: <b id="bar-left"></b></div>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo">JULIA <span>PMU</span></a>
+    <a href="index.html" class="back">← На главную</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="eyebrow">Для мастеров и учениц</div>
+        <h1>Тетрадь <em>эскизов</em><br>бровей</h1>
+        <p class="lead">Рисуйте форму бровей быстро и уверенно. Готовые шаблоны лиц, разметка и пошаговые задания — тренируйтесь на бумаге, а не на клиентках.</p>
+        <div id="timer-box">
+          <div class="timer-label">Ранняя цена закончится через:</div>
+          <div class="timer">
+            <div><b id="t-d">0</b><small>дней</small></div>
+            <div><b id="t-h">0</b><small>часов</small></div>
+            <div><b id="t-m">0</b><small>минут</small></div>
+            <div><b id="t-s">0</b><small>секунд</small></div>
+          </div>
+        </div>
+        <a class="btn-wa js-order" data-plan="combo" href="#plans">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.5 6.2 1.5 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4C5.8 20 5.3 18 5.3 16 5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.6 16 26.6z"/></svg>
+          Заказать в WhatsApp
+        </a>
+      </div>
+      <div class="cover">
+        <div class="ph">Фото тетради</div>
+        <!-- Когда будет фото: положите images/workbook.jpg и раскомментируйте строку ниже -->
+        <!-- <img src="images/workbook.jpg" alt="Тетрадь эскизов бровей JULIA PMU"> -->
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Что внутри</div>
+        <h2>Тренировка, которая <span class="gold">видна</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="inside">
+        <div><div class="ic">◇</div><h4>Шаблоны лиц</h4><p>Разные типы лица и бровей, на которых удобно рисовать</p></div>
+        <div><div class="ic">✎</div><h4>Разметка</h4><p>Пропорции, точки начала, излома и хвостика — шаг за шагом</p></div>
+        <div><div class="ic">❖</div><h4>Задания</h4><p>От простых форм к асимметрии и сложным случаям</p></div>
+        <div><div class="ic">✦</div><h4>Мои советы</h4><p>Ошибки, которые я вижу у учениц, и как их избежать</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Цены</div>
+        <h2>Выберите <span class="gold">версию</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="plans" id="plans-grid"></div>
+      <div class="gift" id="gift">
+        <div class="ic">🎁</div>
+        <p id="gift-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Как заказать</div>
+        <h2>Три <span class="gold">шага</span></h2>
+        <div class="divider"></div>
+      </div>
+      <ol class="steps">
+        <li><p>Нажмите «Заказать» под нужной версией — откроется WhatsApp с готовым сообщением.</p></li>
+        <li><p>Я подтвержу заказ и пришлю реквизиты для оплаты.</p></li>
+        <li><p>Заберите тетрадь в студии в Холоне (Шенкар 59) или получите доставкой по Израилю.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> JULIA PMU Israel · <a href="index.html">julia pmu</a></div>
+</footer>
+
+<script>
+/* ===== НАСТРОЙКИ: меняйте только здесь ===== */
+const PHONE = '972527901666';
+const EARLY_UNTIL = '2026-12-31T23:59:00+02:00'; // конец ранней цены (время Израиля)
+const GIFT = { count: 30, left: 30, name: 'лайтпад А4 для перевода эскизов' }; // подарок первым N покупательницам комплекта
+const PLANS = [
+  { id:'basic',    name:'Базовая',      desc:'Для начинающих',                full:240, early:120,
+    items:['Шаблоны лиц для отработки','Разметка и пропорции','Простые формы бровей'] },
+  { id:'advanced', name:'Продвинутая',  desc:'Для практикующих мастеров',     full:240, early:120,
+    items:['Асимметрия и сложные случаи','Коррекция чужих работ','Подбор формы под тип лица'] },
+  { id:'combo',    name:'Комплект',     desc:'Базовая + Продвинутая',          full:400, early:200, best:true,
+    items:['Обе тетради','Выгоднее, чем по отдельности','Подарок первым покупательницам'] },
+];
+/* ========================================== */
+
+const deadline = new Date(EARLY_UNTIL);
+const isEarly = () => Date.now() < deadline;
+const fmt = n => '₪' + n.toLocaleString('ru-RU');
+const waLink = text => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+const waIcon = document.querySelector('.js-order svg').outerHTML;
+
+function render(){
+  const early = isEarly();
+  const sepEarly = PLANS[0].early + PLANS[1].early;
+  const sepFull  = PLANS[0].full  + PLANS[1].full;
+  document.getElementById('plans-grid').innerHTML = PLANS.map(p => {
+    const price = early ? p.early : p.full;
+    let save = '';
+    if (p.id === 'combo') {
+      const diff = (early ? sepEarly : sepFull) - price;
+      if (diff > 0) save = `экономия ${fmt(diff)} к покупке отдельно`;
+    } else if (early) save = '−' + Math.round(100 - p.early / p.full * 100) + '%';
+    const msg = `Здравствуйте, Юлия! Хочу заказать тетрадь эскизов бровей — версия «${p.name}» за ${fmt(price)}.`;
+    return `<div class="plan${p.best ? ' best' : ''}">
+      ${p.best ? '<div class="tag">Выгоднее всего</div>' : ''}
+      <h3>${p.name}</h3><div class="desc">${p.desc}</div>
+      <div class="old${early ? '' : ' hide'}">${fmt(p.full)}</div>
+      <div class="price">${fmt(price)}</div>
+      <div><span class="save${save ? '' : ' hide'}">${save}</span></div>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <a class="btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${waIcon} Заказать</a>
+    </div>`;
+  }).join('');
+
+  const combo = PLANS.find(p => p.id === 'combo');
+  const heroBtn = document.querySelector('.hero .js-order');
+  heroBtn.href = waLink(`Здравствуйте, Юлия! Хочу заказать тетрадь эскизов бровей — «${combo.name}».`);
+  heroBtn.target = '_blank'; heroBtn.rel = 'noopener';
+
+  const giftOn = GIFT.left > 0;
+  document.getElementById('gift').style.display = giftOn ? '' : 'none';
+  document.getElementById('gift-text').innerHTML =
+    `Первые <b>${GIFT.count}</b> покупательниц комплекта получают в подарок <b>${GIFT.name}</b>. Осталось: <b>${GIFT.left}</b>.`;
+  document.getElementById('bar-left').textContent = GIFT.left;
+  document.getElementById('bar-date').textContent =
+    deadline.toLocaleDateString('ru-RU', { day:'numeric', month:'long', timeZone:'Asia/Jerusalem' });
+  document.getElementById('bar').classList.toggle('over', !early);
+  document.getElementById('timer-box').style.display = early ? '' : 'none';
+}
+
+function tick(){
+  let s = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+  if (s === 0 && document.getElementById('timer-box').style.display !== 'none') { render(); return; }
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600);  s -= h * 3600;
+  const m = Math.floor(s / 60);    s -= m * 60;
+  [['t-d',d],['t-h',h],['t-m',m],['t-s',s]].forEach(([id,v]) => document.getElementById(id).textContent = String(v).padStart(2,'0'));
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+render(); tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -122,6 +122,8 @@
   #contact .ctas{justify-content:center}
   .phone{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:28px;direction:ltr;unicode-bidi:embed;color:var(--gold-light)}
 
+  .promo{display:inline-block;margin-top:18px;font-size:13px;font-weight:500;color:var(--gold-light);padding:8px 16px;border-radius:30px;background:rgba(212,175,106,.1);border:1px dashed var(--gold);transition:background .2s}
+  .promo:hover{background:rgba(212,175,106,.2)}
   footer{padding:30px 0 100px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 
   /* floating WA */
@@ -199,6 +201,7 @@
             <bdi dir="ltr">@julia_pmu_israel</bdi>
           </a>
         </div>
+        <a class="promo" href="workbook.html" data-i18n="promo"></a>
       </div>
       <div class="portrait ph">
         <span class="ph-label">Julia</span>
@@ -342,6 +345,7 @@ const T = {
     contactEyebrow: 'Запись', contactTitle: 'Запишитесь на процедуру',
     contactLead: 'Напишите мне в WhatsApp — отвечу на вопросы и подберу удобное время. Студия в Холоне, Шенкар 59',
     footer: 'Перманентный макияж',
+    promo: '🔥 Новинка: тетрадь эскизов бровей — ранняя цена −50% →',
     wa: 'Здравствуйте, Юлия! Хочу записаться на процедуру перманентного макияжа.'
   },
   he: {
@@ -374,6 +378,7 @@ const T = {
     contactEyebrow: 'קביעת תור', contactTitle: 'קבעי תור לטיפול',
     contactLead: 'כתבי לי בוואטסאפ — אענה על כל שאלה ואמצא זמן נוח. סטודיו בחולון, שנקר 59',
     footer: 'איפור קבוע',
+    promo: '🔥 חדש: חוברת סקיצות לגבות — מחיר מוקדם ‎−50%‎ ←',
     wa: 'שלום יוליה! אשמח לקבוע תור לאיפור קבוע.'
   },
   en: {
@@ -406,6 +411,7 @@ const T = {
     contactEyebrow: 'Booking', contactTitle: 'Book your appointment',
     contactLead: 'Message me on WhatsApp — I’ll answer your questions and find a convenient time. Studio in Holon, 59 Shenkar St',
     footer: 'Permanent makeup',
+    promo: '🔥 New: brow sketch workbook — early price −50% →',
     wa: 'Hi Julia! I’d like to book a permanent makeup appointment.'
   }
 };
